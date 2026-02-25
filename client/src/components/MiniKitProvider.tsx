@@ -1,5 +1,5 @@
 import { useEffect, ReactNode } from "react";
-import { MiniKit } from "@worldcoin/minikit-react";
+import { MiniKit } from "@worldcoin/minikit-js";
 
 export function MiniKitProvider({ children }: { children: ReactNode }) {
   useEffect(() => {

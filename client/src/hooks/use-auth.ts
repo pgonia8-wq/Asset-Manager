@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { api, type User } from "@shared/schema"; // Fallback imports if routes.ts isn't fully resolved
-import { MiniKit } from "@worldcoin/minikit-react";
+import { MiniKit } from "@worldcoin/minikit-js";
 import { useToast } from "@/hooks/use-toast";
 
 // Assuming standard endpoint from routes.ts

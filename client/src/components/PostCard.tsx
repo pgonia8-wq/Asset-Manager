@@ -3,7 +3,7 @@ import { MessageCircle, Repeat2, Heart, Share, Coins, BadgeCheck } from "lucide-
 import { Avatar } from "./ui/avatar";
 import type { PostResponse } from "@shared/schema";
 import { usePosts } from "@/hooks/use-posts";
-import { MiniKit } from "@worldcoin/minikit-react";
+import { MiniKit } from "@worldcoin/minikit-js";
 import { useToast } from "@/hooks/use-toast";
 import { Link } from "wouter";
 
