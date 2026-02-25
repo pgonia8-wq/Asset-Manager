@@ -1,0 +1,82 @@
+You are an expert full-stack developer specialized in single-file HTML mini-apps for World App using MiniKit-JS.
+
+I have an existing single HTML file (index.html) that is the official World Mini App minikit. It already has:
+- MiniKit imported via CDN (https://cdn.jsdelivr.net/npm/@worldcoin/minikit-js)
+- Full connection to World App
+- Verify command working (World ID proof of personhood)
+- All necessary MiniKit initialization and event handling
+
+DO NOT remove or break any of the existing MiniKit code, verification flow, or World App integration. Keep the "Connect with World" / Verify button prominent at the top or in the sidebar. Use the verified user data (address, world_id, etc.) as the source of truth for the current user.
+
+Transform this file into a complete, production-ready, almost 1:1 mini-clone of X (Twitter) — but as a single HTML file (HTML + Tailwind via CDN + pure vanilla JS everything inline). 
+
+Requirements — follow strictly:
+
+1. **Tech Stack (all in ONE HTML file)**
+   - Tailwind CSS via CDN: <script src="https://cdn.tailwindcss.com"></script>
+   - Lucide icons via CDN or inline SVGs (modern X-style icons)
+   - MiniKit-JS (keep exactly as in current file)
+   - Supabase JS client via esm.sh: import { createClient } from "https://esm.sh/@supabase/supabase-js@2"
+   - All code must be self-contained, no external files
+
+2. **Supabase Real Backend (add this)**
+   - Use real Supabase (I will replace the placeholders with my URL and anon key)
+   - Tables to create (include full SQL CREATE TABLE statements in a big comment at the top):
+     - users (world_id text primary key, username, display_name, bio, avatar_url, banner_url, is_premium boolean default false, followers_count int default 0, following_count int default 0, created_at)
+     - posts (id uuid default uuid_generate_v4(), user_id text, content text, image_url text, created_at, likes_count int default 0, reposts_count int default 0, replies_count int default 0)
+     - likes (post_id uuid, user_id text, primary key(post_id, user_id))
+     - reposts (post_id uuid, user_id text, primary key(post_id, user_id))
+     - follows (follower_id text, following_id text, primary key(follower_id, following_id))
+     - notifications (id, user_id, type, from_user_id, post_id, read boolean)
+   - Use Supabase Realtime for live feed, likes, replies, notifications
+   - After successful World verification → auto-create or sync user in Supabase
+
+3. **Monetización Real Nativa de World App + Premium**
+   - Use MiniKit Pay command for real payments (USDC and WLD on World Chain) — this is the official monetization way.
+   - Premium subscription: "Subscribe to Premium" button → opens Pay command for 8 USDC monthly or 84 USDC yearly (like X).
+   - On successful payment (finalPayload) → update user.is_premium = true in Supabase + give blue verified badge.
+   - Premium features (exactly like X Blue):
+     - Longer posts (up to 10,000 characters)
+     - Edit own posts
+     - Undo repost
+     - Priority replies (higher in threads)
+     - Post analytics (views, likes over time — simple count)
+     - Custom themes or longer bio
+   - Extra monetization: "Tip creator" button on every post using Pay command (any amount in USDC/WLD)
+
+4. **Funcionalidades EXACTAS de X (Twitter) — implementa todo fielmente**
+   - Left sidebar (Home, Explore, Notifications, Messages (mock), Bookmarks, Communities (mock), Premium, Profile)
+   - Top bar with "For you" / "Following" tabs + compose button
+   - Infinite scroll timeline (realtime)
+   - Compose tweet box with character counter, emoji picker, image upload (Supabase Storage)
+   - Every post: Like (heart fill + count), Repost, Reply, Bookmark, Share, Tip (Pay)
+   - Reply modal/thread view
+   - Profile page (own and others): header with banner + avatar, bio, stats, edit button (only own), pinned post, tabs (Posts, Replies, Media, Likes)
+   - Search bar (search users and posts)
+   - Notifications page (realtime)
+   - Dark mode 100% like current X (black/gray colors, modern fonts)
+   - Fully responsive (mobile-first, perfect for World App webview)
+
+5. **UI/UX — Apariencia moderna 2026**
+   - Exact X aesthetic: rounded corners, subtle hover effects, smooth animations
+   - Dark theme only (like X)
+   - Responsive, touch-friendly, fast
+   - Loading skeletons, error handling, toast notifications (like X)
+
+6. **Extras que puedes añadir (hazlo más potente)**
+   - Image upload to Supabase Storage with preview
+   - Trending topics section (mock + real from popular posts)
+   - "Who to follow" suggestions (random verified users)
+   - Real-time like/repost counters with Supabase subscriptions
+   - Premium badge (blue check) next to username if is_premium = true
+   - Wallet balance display (using MiniKit wallet info)
+
+7. **Final Output**
+   - Generate the COMPLETE new index.html file (replace everything but keep MiniKit initialization intact).
+   - At the top add a big comment block with:
+     - How to set up Supabase (URL + anon key placeholders)
+     - SQL to create all tables + RLS policies (allow authenticated users via world_id)
+     - My Supabase keys go here: ________________
+   - Make sure the code is clean, well-commented, and ready to run immediately after I replace the keys.
+
+Start now. Output only the full HTML code, nothing else.
