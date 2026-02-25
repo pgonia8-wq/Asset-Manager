@@ -17,7 +17,7 @@ export default function Home() {
       {/* Sticky Top Bar */}
       <div className="sticky top-0 z-40 bg-black/80 backdrop-blur-md border-b border-border flex flex-col">
         <div className="h-14 flex items-center justify-between px-4 sm:hidden">
-           <div className="font-display font-black text-2xl">X</div>
+           <div className="font-display font-black text-2xl">H</div>
         </div>
         <div className="flex h-[53px]">
           <button className="flex-1 hover:bg-white/5 transition-colors font-bold relative flex items-center justify-center">
@@ -43,7 +43,7 @@ export default function Home() {
           posts.map(post => <PostCard key={post.id} post={post} />)
         ) : (
           <div className="p-8 text-center text-muted-foreground">
-            <h3 className="font-bold text-xl text-white mb-2">Welcome to X</h3>
+            <h3 className="font-bold text-xl text-white mb-2">Welcome to Tweeter</h3>
             <p>Your feed is empty. Be the first to post!</p>
           </div>
         )}

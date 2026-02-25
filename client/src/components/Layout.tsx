@@ -23,8 +23,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <header className="hidden sm:flex flex-col items-end xl:items-start w-[88px] xl:w-[275px] shrink-0 h-screen sticky top-0 pb-4 pt-2 px-2 xl:px-4">
         <div className="flex flex-col h-full w-full">
           <Link href="/" className="w-12 h-12 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors xl:ml-2 mb-2">
-            {/* Minimalist World/X icon mock */}
-            <div className="font-display font-black text-3xl tracking-tighter text-white">X</div>
+            <div className="font-display font-black text-3xl tracking-tighter text-white">H</div>
           </Link>
           
           <nav className="flex flex-col gap-1 w-full">

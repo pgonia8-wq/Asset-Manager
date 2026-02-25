@@ -58,7 +58,7 @@ export default function Profile() {
           </div>
 
           <div className="mt-3 text-[15px]">
-            {user.bio || "No bio yet. This is a default bio for the X clone on World App."}
+            {user.bio || "No bio yet. This is a default bio for the Tweeter clone on World App."}
           </div>
 
           <div className="flex items-center gap-2 mt-3 text-muted-foreground text-[15px]">

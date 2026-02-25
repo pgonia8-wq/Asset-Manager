@@ -8,7 +8,7 @@ export default function Login() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-black p-4 text-center">
       <div className="font-display font-black text-[120px] leading-none tracking-tighter mb-8 bg-gradient-to-br from-white to-gray-500 bg-clip-text text-transparent">
-        X
+        H
       </div>
       
       <h1 className="font-display text-4xl sm:text-6xl font-black mb-12 max-w-[600px] leading-tight text-balance">

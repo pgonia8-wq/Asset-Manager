@@ -145,7 +145,7 @@ async function seedDatabase() {
 
     await storage.createPost({
       user_id: worldId,
-      content: "just verified with World App! The experience is incredibly smooth. X clone on MiniKit is the future.",
+      content: "just verified with World App! The experience is incredibly smooth. Tweeter clone on MiniKit is the future.",
     });
 
     await storage.createPost({
